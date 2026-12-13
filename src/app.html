@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="theme-color" content="#F8F8F9" />
+		<script>
+			// Loading screen: plays on every full page load (each refresh or new visit).
+			// Moving between pages inside the site doesn't reload, so it doesn't replay there.
+			// Waits for fonts (at least 1.7 s, at most 3.5 s), then lifts.
+			// Without JS the loader is never shown, so it can't block the page.
+			try {
+				const d = document.documentElement;
+				d.classList.add('is-loading');
+				const start = Date.now();
+				const finish = () => {
+					if (!d.classList.contains('is-loading')) return;
+					// Start the reveal on the hero, unless the link points at a section (#contact)
+					if (!location.hash) window.scrollTo(0, 0);
+					d.classList.remove('is-loading');
+					d.classList.add('is-loaded');
+					setTimeout(() => d.classList.replace('is-loaded', 'no-loader'), 1600);
+				};
+				const ready = () => setTimeout(finish, Math.max(0, 1700 - (Date.now() - start)));
+				window.addEventListener('load', () =>
+					(document.fonts ? document.fonts.ready : Promise.resolve()).then(ready)
+				);
+				setTimeout(finish, 3500);
+			} catch {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
