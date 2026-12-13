@@ -42,6 +42,12 @@
 	},
 	"dependencies": {
 		"@fontsource/cormorant-garamond": "^5.3.1",
-		"@fontsource/dm-sans": "^5.3.1"
+		"@fontsource/dm-sans": "^5.3.1",
+		"@vercel/analytics": "^2.0.1"
+	},
+	"overrides": {
+		"@vercel/analytics": {
+			"@sveltejs/kit": "$@sveltejs/kit"
+		}
 	}
 }
